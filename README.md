@@ -58,6 +58,8 @@ You can play with a **demo in the Cadmus bricks website**:
 - 🚀 [SEARCH DEMO](https://cadmus-bricks-v3.fusi-soft.com/geo/pleiades-query)
 - 🚀 [LOOKUP DEMO](https://cadmus-bricks-v3.fusi-soft.com/refs/pleiades-ref-lookup)
 
+The 🐋 **Docker image** for Pleiades API is `vedph2020/pleiades-api`.
+
 Useful links:
 
 - <www.pleiades.stoa.org>: ancient geography, especially Greek and Roman world. Graph database, no RDBMS. No real API except for getting details from a PID.
