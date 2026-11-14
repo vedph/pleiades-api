@@ -14,33 +14,33 @@
     <!-- External dependencies for all packages -->
     <PackageVersion Include="coverlet.collector" Version="10.1.0" />
     <PackageVersion Include="EFCore.NamingConventions" Version="10.0.1" />
-    <PackageVersion Include="Embix.Core" Version="5.0.0" />
-    <PackageVersion Include="Embix.PgSql" Version="5.0.0" />
-    <PackageVersion Include="Embix.Plugin.Greek" Version="5.0.0" />
-    <PackageVersion Include="Embix.Search" Version="5.0.0" />
-    <PackageVersion Include="Embix.Search.PgSql" Version="5.0.0" />
-    <PackageVersion Include="Fusi.Api.Auth.Controllers" Version="7.1.0" />
-    <PackageVersion Include="Fusi.DbManager" Version="6.0.4" />
-    <PackageVersion Include="Fusi.DbManager.PgSql" Version="6.0.4" />
-    <PackageVersion Include="Fusi.Text" Version="7.0.6" />
-    <PackageVersion Include="Fusi.Tools" Version="9.0.2" />
+    <PackageVersion Include="Embix.Core" Version="6.0.0" />
+    <PackageVersion Include="Embix.PgSql" Version="6.0.0" />
+    <PackageVersion Include="Embix.Plugin.Greek" Version="6.0.0" />
+    <PackageVersion Include="Embix.Search" Version="6.0.0" />
+    <PackageVersion Include="Embix.Search.PgSql" Version="6.0.0" />
+    <PackageVersion Include="Fusi.Api.Auth.Controllers" Version="8.0.0" />
+    <PackageVersion Include="Fusi.DbManager" Version="7.0.0" />
+    <PackageVersion Include="Fusi.DbManager.PgSql" Version="7.0.0" />
+    <PackageVersion Include="Fusi.Text" Version="8.0.0" />
+    <PackageVersion Include="Fusi.Tools" Version="10.0.0" />
     <PackageVersion Include="GeoJSON" Version="2.3.1" />
-    <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.14" />
+    <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.0" />
     <PackageVersion Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.14" />
-    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.14" />
+    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="10.0.14" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.14" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.14" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.14" />
-    <PackageVersion Include="Microsoft.Extensions.Configuration" Version="10.0.14" />
-    <PackageVersion Include="Microsoft.Extensions.Configuration.Json" Version="10.0.14" />
-    <PackageVersion Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="10.0.14" />
-    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.14" />
-    <PackageVersion Include="Microsoft.SourceLink.GitHub" PrivateAssets="All" Version="10.0.403" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.Json" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="11.0.0" />
+    <PackageVersion Include="Microsoft.SourceLink.GitHub" PrivateAssets="All" Version="11.0.100" />
+    <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageVersion Include="Npgsql" Version="10.0.3" />
     <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.3" />
-    <PackageVersion Include="Polly" Version="8.9.0" />
-    <PackageVersion Include="Scalar.AspNetCore" Version="2.18.7" />
+    <PackageVersion Include="Polly" Version="8.9.1" />
+    <PackageVersion Include="Scalar.AspNetCore" Version="2.21.0" />
     <PackageVersion Include="Serilog" Version="4.4.0" />
     <PackageVersion Include="Serilog.AspNetCore" Version="10.0.0" />
     <PackageVersion Include="Serilog.Exceptions" Version="8.4.0" />
@@ -52,6 +52,6 @@
     <PackageVersion Include="Serilog.Sinks.Postgresql.Alternative" Version="4.3.0" />
     <PackageVersion Include="Spectre.Console" Version="0.57.2" />
     <PackageVersion Include="Spectre.Console.Cli" Version="0.57.2" />
-    <PackageVersion Include="xunit.v3" Version="4.0.2" />
+    <PackageVersion Include="xunit.v3" Version="4.0.3" />
   </ItemGroup>
 </Project>
