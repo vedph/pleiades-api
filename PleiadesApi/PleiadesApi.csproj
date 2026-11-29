@@ -33,12 +33,14 @@
 	</ItemGroup>
 
 	<ItemGroup Condition="'$(Configuration)'=='Debug'">
+		<ProjectReference Include="..\Pleiades.Api.Controllers\Pleiades.Api.Controllers.csproj" />
 		<ProjectReference Include="..\Pleiades.Ef.PgSql\Pleiades.Ef.PgSql.csproj" />
 		<ProjectReference Include="..\Pleiades.Ef\Pleiades.Ef.csproj" />
 		<ProjectReference Include="..\Pleiades.Search.PgSql\Pleiades.Search.PgSql.csproj" />
 		<ProjectReference Include="..\Pleiades.Search\Pleiades.Search.csproj" />
 	</ItemGroup>
 	<ItemGroup Condition="'$(Configuration)'=='Release'">
+		<PackageReference Include="Pleiades.Api.Controllers" />
 		<PackageReference Include="Pleiades.Ef.PgSql" />
 		<PackageReference Include="Pleiades.Ef" />
 		<PackageReference Include="Pleiades.Search.PgSql" />

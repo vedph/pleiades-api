@@ -72,4 +72,8 @@
 		<PackageReference Include="Spectre.Console.Cli" />
 	</ItemGroup>
 
+	<ItemGroup>
+		<InternalsVisibleTo Include="pleitool.Test" />
+	</ItemGroup>
+
 </Project>

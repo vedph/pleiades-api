@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 
-namespace PleiadesApi.Models;
+namespace Pleiades.Api.Controllers.Models;
 
 /// <summary>
 /// Quick search filters.

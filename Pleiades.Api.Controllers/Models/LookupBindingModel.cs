@@ -1,7 +1,7 @@
 ﻿using Pleiades.Search;
 using System.ComponentModel.DataAnnotations;
 
-namespace PleiadesApi.Models;
+namespace Pleiades.Api.Controllers.Models;
 
 /// <summary>
 /// Lookup data binding model. Set the page size to 0 to get all the

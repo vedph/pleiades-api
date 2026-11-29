@@ -58,6 +58,12 @@ public static class Program
                 config.AddCommand<CreateDbCommand>("create-db")
                     .WithDescription("Create a new Pleiades database");
 
+                config.AddCommand<ImportDumpCommand>("import-dump")
+                    .WithDescription("Import binary table dumps (from export) into database");
+
+                config.AddCommand<InfoCommand>("info")
+                    .WithDescription("Show whether a Pleiades database is ready");
+
                 config.AddCommand<ImportGraphCommand>("import-graph")
                     .WithDescription("Import graph data into database");
 

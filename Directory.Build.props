@@ -2,7 +2,7 @@
   <PropertyGroup>
     <!-- the version of all the projects and of the Pleiades packages they
     reference in Release (see Directory.Packages.props): bump it only here -->
-    <PleiadesVersion>4.0.0</PleiadesVersion>
+    <PleiadesVersion>4.2.0</PleiadesVersion>
     <Version>$(PleiadesVersion)</Version>
     <FileVersion>$(PleiadesVersion)</FileVersion>
     <AssemblyVersion>$(PleiadesVersion)</AssemblyVersion>

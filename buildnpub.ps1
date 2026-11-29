@@ -29,7 +29,8 @@ $projectOrder = @(
   "Pleiades.Geo\Pleiades.Geo.csproj",
   "Pleiades.Migration\Pleiades.Migration.csproj",
   "Pleiades.Search\Pleiades.Search.csproj",
-  "Pleiades.Search.PgSql\Pleiades.Search.PgSql.csproj"
+  "Pleiades.Search.PgSql\Pleiades.Search.PgSql.csproj",
+  "Pleiades.Api.Controllers\Pleiades.Api.Controllers.csproj"
 )
 #endregion
 

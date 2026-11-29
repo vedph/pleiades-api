@@ -1,5 +1,24 @@
 # History
 
+## 4.2.0
+
+- 2026-11-29: `PleiadesSeeder` now derives from `PgSqlDumpSeeder` (new package `Fusi.Api.DataServices.PgSql` 0.2.0), the base seeder shared with the other data services seeded from binary dumps (Pythia, Thll, LSJ):
+  - fix: an existing empty database (e.g. created by the PostgreSQL container from `POSTGRES_DB`, possibly with just the PostGIS tables) now gets the schema in place, rather than being dropped and recreated, which lost its owner and grants.
+  - safety: a database without the `place` table and with only Pleiades tables is recreated only when all its tables are empty; otherwise, it is never dropped.
+  - ⚠️ `BinaryDumpImporter` and `BinaryDumpFile` moved from `Pleiades.Ef.PgSql` to `Fusi.Api.DataServices.PgSql` (namespace `Fusi.Api.DataServices.PgSql`).
+
+## 4.1.0
+
+- 2026-11-29: aligned to the shared data service architecture (`Fusi.Api.DataServices`), so that the Pleiades services can be integrated into other APIs:
+  - new package `Pleiades.Api.Controllers`, with the place and search controllers and their binding models (moved from `PleiadesApi`: namespaces `Pleiades.Api.Controllers` and `Pleiades.Api.Controllers.Models`), `PleiadesStatus`, the new `GET api/pleiades/status` endpoint, and `AddPleiadesServices` (also `AddPleiadesServices(IConfiguration)`, binding the `Pleiades` section and `ConnectionStrings:Pleiades`). It registers `IQuickSearch`, the seeder, the status, the `pleiades` health check, the controllers, and the background initialization service; it validates options and is idempotent.
+  - new `PleiadesSeeder` in `Pleiades.Ef.PgSql`, shared by the API and the CLI, with the database creation and dump import logic formerly in `AppDatabaseInitializer`. `BinaryDumpImporter` moved from `PleiadesApi` to `Pleiades.Ef.PgSql`.
+  - ⚠️ API startup: the data import runs in the background after the API starts serving, rather than before it. Data endpoints return 503 (problem details, with `Retry-After` while initializing or seeding) until the database has places. Account seeding (database creation and stock users) still runs before serving, with `SeedDelay` and its retries. The initialization options are in the new `Pleiades` section; there, `StopOnInitializationFailure` is false, so that, as before, a failed import is logged and the API keeps running without data.
+  - **safety**: a database without the `place` table is recreated only if all its tables belong to Pleiades (as defined by its schemas). A database which also contains other tables, e.g. because of a wrong connection string, is never changed, and seeding fails with an explicit message. Before, it was dropped.
+  - `PleiadesApi`: `/health` endpoint.
+  - CLI: new `import-dump` command (import binary dumps with the API's seeder; `--force` to reimport) and `info` command.
+  - new `DEVELOPER.md`.
+  - new test projects (xUnit v3): `Pleiades.Ef.PgSql.Test`, `Pleiades.Api.Controllers.Test`, `pleitool.Test`.
+
 ## 4.0.0
 
 - 2026-11-14: ⚠️ upgraded to .NET 11. Note that Entity Framework Core related packages are not yet updated as we wait for the PostgreSQL provider to be released.

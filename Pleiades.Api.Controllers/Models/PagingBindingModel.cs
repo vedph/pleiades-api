@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace PleiadesApi.Models;
+namespace Pleiades.Api.Controllers.Models;
 
 /// <summary>
 /// Paging binding model.

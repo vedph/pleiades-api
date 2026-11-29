@@ -16,8 +16,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Logging;
 using NpgsqlTypes;
-using Pleiades.Search;
-using Pleiades.Search.PgSql;
+using Pleiades.Api.Controllers;
 using PleiadesApi.Services;
 using Scalar.AspNetCore;
 using Serilog;
@@ -445,12 +444,21 @@ public static class Program
             return factory.CreateLogger("Logger");
         });
 
-        // Pleiades search: stateless and thread-safe (each call uses its own
-        // pooled connection), so it is a singleton
+        // Pleiades data services: search, controllers, status, health check,
+        // and background import of the binary dumps from Data:SourceDir when
+        // the database has no places; the initialization options are in the
+        // Pleiades section
         string dataCs = DbConnectionStrings.Build(
             DbConnectionStrings.GetTemplate(config, "Default"),
             config.GetValue<string>("DatabaseNames:Data") ?? "pleiades");
-        services.AddSingleton<IQuickSearch>(_ => new PgSqlQuickSearch(dataCs));
+        services.AddPleiadesServices(options =>
+        {
+            config.GetSection(PleiadesServiceExtensions.SECTION_NAME)
+                .Bind(options);
+            options.ConnectionString = dataCs;
+            if (string.IsNullOrWhiteSpace(options.DataDirectory))
+                options.DataDirectory = config.GetValue<string>("Data:SourceDir");
+        });
 
         // open API
         services.AddOpenApi();
@@ -488,7 +496,8 @@ public static class Program
 
             WebApplication app = builder.Build();
 
-            // seed database (via Services/HostSeedExtension)
+            // create the database if needed, and seed the stock users (via
+            // Services/HostSeedExtension); data are imported in the background
             await app.SeedAsync();
 
             // forward headers for use with an eventual reverse proxy
@@ -544,6 +553,7 @@ public static class Program
 
             // map controllers and Scalar API
             app.MapControllers();
+            app.MapHealthChecks("/health");
             app.MapOpenApi();
             app.MapScalarApiReference(options =>
             {

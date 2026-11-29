@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
-namespace PleiadesApi.Models;
+namespace Pleiades.Api.Controllers.Models;
 
 /// <summary>
 /// Spatial filters.

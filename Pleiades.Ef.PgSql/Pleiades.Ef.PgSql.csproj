@@ -32,6 +32,8 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<PackageReference Include="Fusi.Api.DataServices.PgSql" />
+		<PackageReference Include="Fusi.DbManager.PgSql" />
 		<PackageReference Include="Embix.PgSql" />
 		<PackageReference Include="Embix.Plugin.Greek" />
 		<PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="All" />

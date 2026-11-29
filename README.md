@@ -29,12 +29,15 @@
       - [Login](#login)
       - [Accounts](#accounts)
       - [Users](#users)
+    - [Status](#status)
     - [Diagnostics](#diagnostics)
   - [CLI Tool](#cli-tool)
     - [Build Index Command](#build-index-command)
     - [Build Query Command](#build-query-command)
     - [Bulk Export Command](#bulk-export-command)
     - [Create Database Command](#create-database-command)
+    - [Import Dump Command](#import-dump-command)
+    - [Info Command](#info-command)
     - [Import Graph Command](#import-graph-command)
     - [Populate Spatial Data Command](#populate-spatial-data-command)
     - [Scan Graph Command](#scan-graph-command)
@@ -64,6 +67,8 @@ Useful links:
 
 - <www.pleiades.stoa.org>: ancient geography, especially Greek and Roman world. Graph database, no RDBMS. No real API except for getting details from a PID.
 - [Huge JSON Viewer](https://github.com/WelliSolutions/HugeJsonViewer), [Dadroit JSON Viewer](https://dadroit.com/).
+
+>To integrate the Pleiades services into your own API (`AddPleiadesServices`), seed a database from binary dumps, or check the service status and health, see [DEVELOPER.md](DEVELOPER.md).
 
 ## Quick Start
 
@@ -915,6 +920,23 @@ Users are returned as `{"user": {...}, "roles": [...]}`, where `user` has `id`, 
 | `POST`   | `api/users/{name}/roles`                      | admin | adds the user to the roles in the body (JSON array of names), creating missing roles.                                                                           |
 | `DELETE` | `api/users/{name}/roles?roles=a,b`            | admin | removes the user from the specified comma-separated roles.                                                                                                      |
 
+### Status
+
+`GET api/pleiades/status` returns the state of the Pleiades data, and is always available (also while the data are being imported):
+
+```json
+{
+  "name": "Pleiades",
+  "state": "Ready",
+  "message": "Database pleiades has 41023 places",
+  "since": "2026-11-29T10:02:41.12Z",
+  "metadata": { "places": "41023" },
+  "isReady": true
+}
+```
+
+`state` is one of `Initializing`, `Seeding`, `Ready`, `Unavailable` (no data, and no dump files to import them from: see `message`), `Failed`. Until the data are ready, the data endpoints (lookup, search, places) return `503` with problem details. `GET /health` reports the health checks (`pleiades` is degraded while importing, and unhealthy when unavailable or failed).
+
 ### Diagnostics
 
 These endpoints do nothing unless `Diagnostics:IsTestEnabled` is true:
@@ -988,6 +1010,32 @@ Example:
 
 ```bash
 ./pleitool create-db
+```
+
+### Import Dump Command
+
+🎯 Import the binary table dumps (created by the `export` command) into a database, creating it if missing. This uses the same logic used by the API at startup: the import runs in a single transaction, and a database which already has places is left untouched, unless `--force` is set.
+
+```bash
+./pleitool import-dump <SOURCE_DIR> [-d <DB_NAME>] [-f]
+```
+
+- `SOURCE_DIR` is the directory with the dump files (`NNNNN_table.bin`).
+- `DB_NAME` is the target database name. Default=`pleiades`.
+- `-f`, `--force`: import even when the database already has places (the dumped tables are cleared before importing).
+
+Example:
+
+```bash
+./pleitool import-dump c:/users/dfusi/desktop/dump
+```
+
+### Info Command
+
+🎯 Show whether a Pleiades database is ready, i.e. it has places, without changing it. The exit code is 0 when ready, 3 when not.
+
+```bash
+./pleitool info [-d <DB_NAME>]
 ```
 
 ### Import Graph Command
@@ -1272,7 +1320,7 @@ This command builds for multiple platforms and pushes directly to Docker Hub:
 docker buildx build --platform linux/amd64,linux/arm64 -t vedph2020/pleiades-api:3.0.2 -t vedph2020/pleiades-api:latest --push .
 ```
 
-At startup, the API creates the database if it does not exist; then, if it has no places, it imports them from the binary table dumps (one `NNNNN_table.bin` file per table, imported in their numeric order -- use the command from `pleitool` to generate them) found in the directory set by `Data:SourceDir` (default `/var/pleiades`; environment variable `DATA__SOURCEDIR`). So, to restore data in Docker, just mount the dump directory there:
+At startup, the API creates the database if it does not exist and seeds its accounts; then it starts serving, while a background service imports the places, if the database has none, from the binary table dumps (one `NNNNN_table.bin` file per table, imported in their numeric order -- use the command from `pleitool` to generate them) found in the directory set by `Data:SourceDir` (default `/var/pleiades`; environment variable `DATA__SOURCEDIR`). So, to restore data in Docker, just mount the dump directory there:
 
 ```yml
 environment:
@@ -1282,4 +1330,4 @@ volumes:
   - ./dump:/var/pleiades
 ```
 
-The import runs in a single transaction: if it fails, the error is logged (see `docker logs pleiades-api`), the API starts without data, and the import is retried at the next start. `spatial_ref_sys` is skipped, as PostGIS populates it. ⚠️ Polygons with unclosed rings cannot be restored: if the log reports `Polygon must have closed rings`, rerun `./pleitool pop-spatial` on the source database (which repairs them) and dump again.
+While importing, the data endpoints return 503, and `GET api/pleiades/status` reports the progress state. The import runs in a single transaction: if it fails, the error is logged (see `docker logs pleiades-api`), the API keeps running without data (`Pleiades:StopOnInitializationFailure` is false), and the import is retried at the next start. `spatial_ref_sys` is skipped, as PostGIS populates it. ⚠️ Polygons with unclosed rings cannot be restored: if the log reports `Polygon must have closed rings`, rerun `./pleitool pop-spatial` on the source database (which repairs them) and dump again.

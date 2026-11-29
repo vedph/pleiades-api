@@ -40,6 +40,12 @@ public sealed class PgSqlPleiadesTableInitializer : PgSqlTableInitializer
     /// Gets the SQL code for the index tables definition.
     /// </summary>
     /// <returns>SQL.</returns>
+    /// <summary>
+    /// Gets the SQL script creating the text index tables.
+    /// </summary>
+    /// <returns>SQL.</returns>
+    public static string GetSchemaSql() => LoadPleiadesScript("Schema");
+
     protected override string GetSql() => LoadPleiadesScript("Schema");
 
     /// <summary>

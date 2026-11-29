@@ -1,3 +1,4 @@
+using Fusi.Api.DataServices.Mvc;
 using Microsoft.AspNetCore.Mvc;
 using Pleiades.Search;
 using System.Collections.Generic;
@@ -5,7 +6,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace PleiadesApi.Controllers;
+namespace Pleiades.Api.Controllers;
 
 /// <summary>
 /// Places.
@@ -15,6 +16,7 @@ namespace PleiadesApi.Controllers;
 /// </remarks>
 /// <param name="search">The quick search service.</param>
 [ApiController]
+[RequireDataReady<PleiadesStatus>]
 public sealed class PlaceController(IQuickSearch search) : ControllerBase
 {
     private readonly IQuickSearch _search = search;
