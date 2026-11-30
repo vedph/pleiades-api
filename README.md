@@ -1317,7 +1317,7 @@ docker buildx inspect --bootstrap
 This command builds for multiple platforms and pushes directly to Docker Hub:
 
 ```sh
-docker buildx build --platform linux/amd64,linux/arm64 -t vedph2020/pleiades-api:3.0.2 -t vedph2020/pleiades-api:latest --push .
+docker buildx build --platform linux/amd64,linux/arm64 -t vedph2020/pleiades-api:4.2.0 -t vedph2020/pleiades-api:latest --push .
 ```
 
 At startup, the API creates the database if it does not exist and seeds its accounts; then it starts serving, while a background service imports the places, if the database has none, from the binary table dumps (one `NNNNN_table.bin` file per table, imported in their numeric order -- use the command from `pleitool` to generate them) found in the directory set by `Data:SourceDir` (default `/var/pleiades`; environment variable `DATA__SOURCEDIR`). So, to restore data in Docker, just mount the dump directory there:
